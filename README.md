@@ -1,15 +1,11 @@
 # Repeat drainage after surgery for odontogenic infection
 
-This repository contains the Google Colab notebook used in the systematic review of unplanned repeat drainage during the index admission. Its input is an Excel workbook of aggregate study data supplied in the manuscript's Online Resource 2.
+## Reproduce the 14 December 2026 analysis
 
-## Reproduce the analysis
+1. Extract `Repeat_drainage_inputs.xlsx` from Online_Resource_2_14Dec.zip. The seven-figure workbook from the earlier analysis is incompatible.
+2. Open `Repeat_drainage_from_Excel.ipynb` in Google Colab, run all cells and select the workbook when prompted.
+3. Download the results ZIP. It contains eight figures, numerical tables and a manifest of software versions and checksums.
 
-1. Extract `Repeat_drainage_inputs.xlsx` from Online Resource 2.
-2. Open `Repeat_drainage_from_Excel.ipynb` in Google Colab and run all cells.
-3. Upload the Excel workbook when prompted. At the end of the run, download the results archive.
+The reference analysis estimates median underlying cohort risk using a binomial random-effects model. It combines one definite and eight probable series. Only the definite series explicitly documents unplanned repeat drainage before discharge. Study selection and verification remain incomplete. The sensitivity analyses are exploratory.
 
-The notebook fits a binomial random-effects model, evaluates endpoint definitions and possible cohort overlap, and generates seven figures in PDF, SVG and PNG formats, six CSV tables and a checksum manifest. The model estimates the median underlying cohort risk. Results also include profile-likelihood confidence intervals and an approximate prediction interval.
-
-The archived run used Python 3.13.18, NumPy 2.4.6, SciPy 1.16.3, Matplotlib 3.10.0 and openpyxl 3.1.5.
-
-Validated input workbook SHA-256: `bff7e45068c2f085bd6c4dc1bdd941651788fc8d1fd05029693942052e0a7a5e`.
+The tested run used Python 3.12.14, NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2 and openpyxl 3.1.5. Input workbook SHA-256 is `f75a99afcb4d96d2df6cfff7a8e6ff84341d6662a94803477bbdcca89cea5e62`.
