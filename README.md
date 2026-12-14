@@ -8,6 +8,6 @@
 
 The reference analysis estimates median underlying cohort risk using a binomial random-effects model. It combines one definite and nine probable series. Only the definite series explicitly documents unplanned repeat drainage before discharge. Study selection and verification remain incomplete. The sensitivity analyses are exploratory.
 
-The tested run used Python 3.12.14, NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2 and openpyxl 3.1.5. Input workbook SHA-256 is `907acc019bbdd2b2b1e0c81f772e20a4bfd3dc395ff017ce16fe0623888e20d1`.
+The tested run used Python 3.12.14, NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2 and openpyxl 3.1.5. Input workbook SHA-256 is `1d4667780870b8887062c1155cf546070c866650fd4ad21dccdd8c5a9fdd85c2`.
 
 The university_sensitivity.csv output tests uncertain timing, additional incisions, selected washouts and separate recruitment periods at KAT. The patient sums must not be combined across scenarios.
