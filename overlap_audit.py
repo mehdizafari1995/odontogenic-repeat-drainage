@@ -30,7 +30,8 @@ for name in sorted(z.namelist() if z else [p.name for p in src.glob('*.csv')]):
     for j,r in enumerate(table(name),1):
         if 'cohort_ids' not in r:continue
         ids=member(r)
-        assert len(ids)==len(set(ids)) and set(ids)<=known,ids
+        allowable=known | ({'ADITYA_ABSTRACT_ONLY'} if name=='reviewer_unretrieved_sensitivity.csv' else set())
+        assert len(ids)==len(set(ids)) and set(ids)<=allowable,ids
         seen={g:' + '.join(sorted(set(ids)&v)) for g,v in groups.items()}
         assert not any(' + ' in v for v in seen.values()),(name,ids)
         checks.append(dict(file=name,row=j,cohorts=' | '.join(sorted(ids)),**seen))
@@ -54,4 +55,5 @@ save('Paired_comparisons',pairs)
 save('Influence_ranges',ranges)
 print(len(checks),'result rows',len(set(x['cohorts'] for x in checks)),'distinct identifier combinations',len(pairs),'paired contrasts')
 for r in ranges:print(r['cohort'],round(r['minimum_pp'],4),round(r['maximum_pp'],4),r['positive'],round(r['full_minus_omission_pp'],4))
+
 

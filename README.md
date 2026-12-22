@@ -1,19 +1,14 @@
-# Repeat drainage after surgery for odontogenic infection
+# Further surgery after drainage of odontogenic infections
 
-## Reproduce the 14 December 2026 university follow-up
+Reproducible analyses of published aggregate cohorts. These files accompany a systematic review in preparation. Clinical adjudication of selected decisions remains open.
 
-1. Extract `Repeat_drainage_inputs.xlsx` from Online_Resource_2_14Dec_H.zip. The seven-figure workbook from the earlier analysis is incompatible.
-2. Open `Repeat_drainage_from_Excel.ipynb` in Google Colab, run all cells and select the workbook when prompted.
-3. Download the results ZIP. It contains eight figures, numerical tables and a manifest of software versions and checksums.
+## Reproduce the review
 
-The reference analysis estimates median underlying cohort risk using a binomial random-effects model. It combines one definite and nine probable series. Only the definite series explicitly documents unplanned repeat drainage before discharge. Study selection and verification remain incomplete. The sensitivity analyses are exploratory.
+1. Open [the notebook](https://colab.research.google.com/github/mehdizafari1995/odontogenic-repeat-drainage/blob/main/Repeat_drainage_from_Excel.ipynb) in Google Colab and choose **Run all**.
+2. At the prompt upload `Repeat_drainage_inputs.xlsx` from this repository. The workbook is a frozen extraction snapshot. The notebook applies subsequent screening amendments including the supplementary search, without overwriting the input.
+3. Download the generated ZIP containing eight figures, numerical outputs, the screening update and checksums. Locally the notebook reads the workbook from the working directory. The tested Python version is 3.12.14. Package versions are in `requirements.txt`.
+4. Run `python overlap_audit.py path/to/output.zip` to check membership and paired contrasts, and `python numerical_check.py` in the workbook directory to check 33 estimates and the two-stage model with separate numerical methods.
 
-Revision H covers all 13 flagged proceedings collections. The December register separates 17 unretrieved reports from eligibility exclusions. The 11 unretrieved reports in the earlier round are listed separately. One provisional exclusion uses secondary evidence. The chicago_count_sensitivity.csv table compares the reported event count with the integer implied by the printed percentage in four alternative models. The extended_omissions.csv table contains 32 exploratory cohort selections. Its range measures sensitivity to study selection and cannot establish patient identity. The dental attribution bounds and conditional clinic scenario are separate from the reference model.
+The main estimate describes further infection-related surgery, including probable events. Only one cohort documented the strict outcome of unplanned repeat drainage before discharge. The exploratory Aditya calculation uses abstract counts under unconfirmed assumptions and never enters the main analysis. The profile-likelihood routine bounds Newton steps when estimating conditional modes. Its corrected conditional interval is 3.89–12.25%. Computational checks cannot confirm individual source classifications or rule out sharing of patients.
 
-The exploratory `adelaide_substitution.csv` replaces Han with a separate ICU series under two hypothetical initial drainage denominators. These scenarios change the population and cannot confirm patient overlap.
-
-The Procedure audit sheet links all nine probable reports to their sources and verifies the counts used for the two post hoc analyses in `procedure_audit.csv`. The stricter definition requires described drainage or incision. The second analysis also omits the Thai series. Neither establishes unplanned status or timing.
-
-For the additional comparisons in S19, run `python overlap_audit.py Repeat_drainage_figures_92bd71d9e0.zip` from the directory containing the script and the notebook results ZIP. In Colab, upload the script to the working directory and prefix that command with `!`. The three CSV files give cohort membership, paired contrasts and their ranges. The contrasts reuse the same 32 model fits. No inference about individual patient identity follows from the code check. The workbook and notebook are unchanged from revision G.
-
-The tested run used Python 3.12.14, NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2 and openpyxl 3.1.5. Input workbook SHA-256 is `92bd71d9e050220bda8e543699f86b1ed6596c81e4fc8971ca6140ba05e2b50d`.
+Input SHA-256: `92bd71d9e050220bda8e543699f86b1ed6596c81e4fc8971ca6140ba05e2b50d`
