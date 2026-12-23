@@ -23,14 +23,14 @@ groups={'New Orleans':{'LSU2023','LSU2021_ALT','LSU2025_ALT','LSU_DISJOINT'},
         'Later Athens':{'KAT2024'}}
 # LSU_DISJOINT combines two disjoint recruitment periods. It may never coincide with Mire.
 # Adelaide, Chicago and other alternatives include hypothetical replacements, not new studies.
-known=set('AU2022 BONN2026 KATOUMAS2019 POESCHL2010 SRIROMPOTONG2003 BAKATHIR2009 DE2026 FLYNN2006 FR2020 JUNDT2012 MUSA_GA RS_CONDITIONAL THAI_ADULTS VILNIUS WANG_ALL WANG_INDEX high_events low_events rounding_13_219 rounding_13_220 rounding_13_218'.split()).union(*groups.values())
+known=set('MI2023 AU2022 BONN2026 KATOUMAS2019 POESCHL2010 SRIROMPOTONG2003 BAKATHIR2009 DE2026 FLYNN2006 FR2020 JUNDT2012 MUSA_GA RS_CONDITIONAL THAI_ADULTS VILNIUS WANG_ALL WANG_INDEX high_events low_events rounding_13_219 rounding_13_220 rounding_13_218'.split()).union(*groups.values())
 checks=[]
 for name in sorted(z.namelist() if z else [p.name for p in src.glob('*.csv')]):
     if not name.endswith('.csv'):continue
     for j,r in enumerate(table(name),1):
         if 'cohort_ids' not in r:continue
         ids=member(r)
-        allowable=known | ({'ADITYA_ABSTRACT_ONLY'} if name=='reviewer_unretrieved_sensitivity.csv' else set())
+        allowable=known | ({'ADITYA_ABSTRACT_ONLY'} if name in ('reviewer_unretrieved_sensitivity.csv','reassessment_scenarios.csv') else set())
         assert len(ids)==len(set(ids)) and set(ids)<=allowable,ids
         seen={g:' + '.join(sorted(set(ids)&v)) for g,v in groups.items()}
         assert not any(' + ' in v for v in seen.values()),(name,ids)
@@ -39,7 +39,7 @@ save('Model_membership',checks)
 fits={frozenset(member(r)):r for r in table('extended_omissions.csv')}
 full=frozenset(member(next(r for r in table('model_estimates.csv') if r['scenario']=='primary')))
 variable={'GRONHOLM2013':'Helsinki','HAN2020':'Adelaide','IGOUMENAKIS2014':'Athens 2009–10','ZIRK2021':'Cologne','KAT2024':'Athens 2020–21'}
-assert len(fits)==32 and len(full)==10 and set(variable)<=full
+assert len(fits)==32 and len(full)==12 and set(variable)<=full
 pairs=[];ranges=[]
 for k,label in variable.items():
     diffs=[]
@@ -55,5 +55,5 @@ save('Paired_comparisons',pairs)
 save('Influence_ranges',ranges)
 print(len(checks),'result rows',len(set(x['cohorts'] for x in checks)),'distinct identifier combinations',len(pairs),'paired contrasts')
 for r in ranges:print(r['cohort'],round(r['minimum_pp'],4),round(r['maximum_pp'],4),r['positive'],round(r['full_minus_omission_pp'],4))
-
-
+
+
