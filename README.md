@@ -22,3 +22,15 @@ Input SHA-256: `92bd71d9e050220bda8e543699f86b1ed6596c81e4fc8971ca6140ba05e2b50d
 ## Figure provenance and computational checks
 
 OpenAI Codex assisted with screening, extraction, analysis and writing the Python code that plots the eight figures. The notebook uses aggregate data and programmatic plotting. Figure 1 distinguishes previously screened records from changes in eligibility. The export cell compares Figure 2 counts with the input cohorts, checks exact binomial intervals using SciPy, reconciles totals with Table 3 and checks strict cohort membership. The original workbook's historical labels are preserved for audit. Source interpretation, shared patients, planned status and timing cannot be validated by these tests.
+
+## Statistical and figure verification
+
+Python code in the Google Colab notebook generates Figures 1–4 and S1–S4 from aggregate data. The archived verification run used local Python. OpenAI Codex assisted with code and analysis. These checks cannot establish clinical eligibility, source interpretation or human oversight.
+
+See verification_results.txt for findings. Online Resource 2 stores numerical_verification.csv and reml_verification.csv under Verification/. In a fresh working directory install requirements.txt and audit_requirements.txt. Run the notebook first and substitute your exported ZIP for notebook_output.zip.
+
+    python numerical_check.py
+    python overlap_audit.py notebook_output.zip
+    python verify_figures.py ESM_2.zip notebook_output.zip
+
+The first two commands work with the repository and the notebook export alone. The third compares the export to the article supplement, supplied separately. Passing the full submission ZIP instead of ESM_2.zip also checks the manuscript table. The verification script reads the stored numerical results in the supplement. Compare newly computed CSVs with Verification/ in the supplement. Use a separate directory to preserve reference outputs. Exact file checks are environment-sensitive, particularly fonts and plotting library versions. A mismatch warrants investigation.

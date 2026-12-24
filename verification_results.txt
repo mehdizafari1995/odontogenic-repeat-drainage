@@ -1,0 +1,35 @@
+Further surgery after drainage of odontogenic infections
+Statistical and figure verification
+Notebook and workbook baseline revision 8a8cb07073ea1c27baa49f8893b47a8b1f2052c4
+
+Scope
+The packaged notebook was executed locally in cell order with its original workbook. Both verification scripts ran separately. No study eligibility decisions were changed. The review below is computational and AI-assisted. It does not attest to human validation of code, original reports, or clinical classifications.
+
+Results
+The crude proportion was 120/1,929 (6.22%). The estimated median cohort risk of further infection-related surgery was 6.15% (profile 95% CI 4.07–8.93%, approximate prediction interval 1.86–18.50%). The two-stage REML estimate was 6.76% (4.48–10.07%). The seven drainage-described cohorts yielded 5.21% (3.61–6.73%). Only Han documented the strict outcome, 20/344 (5.81%). Treat that as a single cohort.
+
+Figure review
+1. Selection subtotals reconciled within search rounds. The rounds may overlap.
+2. Checked exact binomial intervals and patient counts. The arrow for 1/6 marks the truncated interval, with the upper limit printed in full.
+3. Six alternative report pairs shared 16 background cohorts. They are dependent comparisons.
+4. All 19 scenarios agreed with manuscript Table 3.
+S1. The grid contains 216 unique entries. This check does not validate the clinical judgments.
+S2. Each omission removed one of the 12 cohorts. Median risks ranged from 5.70% to 6.80%.
+S3. Numerical integration reproduced both count distributions. The displayed range is truncated for readability. The CSV covers all 101 possible counts. These conditional predictions exclude uncertainty in fitted parameters.
+S4. The two changes of denominator and the change from patients to procedures reproduced exactly to displayed precision.
+No material clipping or contradictory plotted labels were observed at inspection size.
+
+Computational checks
+Python code in the notebook provided for Google Colab generated all eight figures. The verification run used local Python. OpenAI Codex assisted with the code and computational checks. No generative image model rendered the figures.
+All 32 CSVs, eight PNGs and eight TIFFs matched byte for byte. Rendered PDFs matched. PDF creation dates, SVG timestamps and automatically generated SVG IDs differed. Result manifests were checked against each export separately.
+The fixed Gauss–Legendre check and adaptive Gauss–Hermite notebook agreed at reported precision for 38 estimates and confidence intervals. The primary prediction interval and two-stage result also agreed at reported precision. The maximum error below refers to probability units for the fitted estimates and confidence limits.
+Exports match after PDF date and SVG date/ID normalization. Both manifests verified.
+Figs 1 and 2: flow subtotals, 12 cohorts and exact intervals checked.
+Word Table 3: 19 rows matched.
+Figs 3, 4 and S2: 38 fits including six report selections and 12 omissions. Max absolute error 4.802150607718936e-09
+S1: complete 27 by 8 appraisal grid.
+S3 primary 2.5/50/97.5 percentiles [ 1  6 17] max difference 1.320897059266246e-16
+S3 broader 2.5/50/97.5 percentiles [ 1  7 19] max difference 2.1889635286667652e-15
+S4: all within-report contrasts checked.
+
+See README.md for instructions.
