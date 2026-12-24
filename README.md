@@ -1,6 +1,6 @@
 # Further surgery after drainage of odontogenic infections
 
-Reproducible analyses of published aggregate cohorts. These files accompany a systematic review in preparation. Clinical adjudication of selected decisions remains open.
+Reproducible analyses of published aggregate cohorts. These files accompany a systematic review in preparation. The decision record retained all 15 recommendations. Two source checks were recorded as complete and 13 as partial. See Reassessment/Final_decisions.csv in the article supplement. These statuses do not establish independent human verification.
 
 ## Reproduce the review
 
@@ -18,3 +18,7 @@ The median cohort risk is 6.15% (profile 95% CI 4.07–8.93%, 120 affected patie
 The analyses are post hoc. Recalculating the models does not establish clinical eligibility or patient independence.
 
 Input SHA-256: `92bd71d9e050220bda8e543699f86b1ed6596c81e4fc8971ca6140ba05e2b50d`
+
+## Figure provenance and computational checks
+
+OpenAI Codex assisted with screening, extraction, analysis and writing the Python code that plots the eight figures. The notebook uses aggregate data and programmatic plotting. Figure 1 distinguishes previously screened records from changes in eligibility. The export cell compares Figure 2 counts with the input cohorts, checks exact binomial intervals using SciPy, reconciles totals with Table 3 and checks strict cohort membership. The original workbook's historical labels are preserved for audit. Source interpretation, shared patients, planned status and timing cannot be validated by these tests.
