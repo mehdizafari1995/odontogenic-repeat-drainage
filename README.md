@@ -1,6 +1,6 @@
 # Further surgery after drainage of odontogenic infections
 
-Reproducible analyses of published aggregate cohorts. These files accompany a systematic review in preparation. The decision record retained all 15 recommendations. Two source checks were recorded as complete and 13 as partial. See Reassessment/Final_decisions.csv in the article supplement. These statuses do not establish independent human verification.
+Reproducible analyses of published aggregate cohorts. These files accompany a systematic review in preparation. The decision record retained all 15 recommendations. All three authors participated in AI-assisted checks of the available sources for the 15 decisions. Source access varied. These checks do not establish independent duplicate extraction. See Reassessment/Final_decisions.csv in the article supplement. These statuses do not establish independent human verification.
 
 ## Reproduce the review
 
